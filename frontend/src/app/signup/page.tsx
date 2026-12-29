@@ -10,6 +10,8 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState, type FormEvent } from 'react';
 
+import { DemoEntry } from '@/components/DemoEntry';
+import { IS_DEMO } from '@/lib/demo';
 import { formatAuthError, homeForRole, useAuth } from '@/components/AuthProvider';
 import { Loader2, UserPlus } from 'lucide-react';
 
@@ -302,10 +304,14 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-export default function SignupPage() {
+function SignupPageForm() {
   return (
     <Suspense fallback={<div className="min-h-screen" />}>
       <SignupBody />
     </Suspense>
   );
+}
+
+export default function SignupPage() {
+  return IS_DEMO ? <DemoEntry /> : <SignupPageForm />;
 }

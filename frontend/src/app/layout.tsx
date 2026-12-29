@@ -4,6 +4,8 @@ import "./globals.css";
 
 import { AuthProvider } from "@/components/AuthProvider";
 import { AppShell } from "@/components/AppShell";
+import { DemoBanner } from "@/components/DemoBanner";
+import { IS_DEMO } from "@/lib/demo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,6 +37,7 @@ export default function RootLayout({
         <AuthProvider>
           <AppShell>{children}</AppShell>
         </AuthProvider>
+        {IS_DEMO && <DemoBanner />}
       </body>
     </html>
   );

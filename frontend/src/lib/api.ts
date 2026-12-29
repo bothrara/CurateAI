@@ -16,6 +16,8 @@
  *     without re-parsing the response.
  */
 
+import { IS_DEMO, demoReply } from '@/lib/demo';
+
 // ---- Base URL ---------------------------------------------------------------
 // Backends typically bind to :8000 via `uv run uvicorn ...` or :8080 inside
 // Docker/Cloud Run. Either works — override with NEXT_PUBLIC_API_URL when
@@ -121,6 +123,16 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   // FormData sets its own Content-Type (including the multipart boundary), so
   // we only set application/json when sending a JSON body.
   const token = getAuthToken();
+
+  if (IS_DEMO) {
+    const { status, body } = demoReply(path, { method: rest.method ?? 'GET', query, json, token });
+    if (status >= 400) {
+      const detail = (body as { detail?: string }).detail;
+      throw new ApiError(`API ${status} on ${path}`, status, detail);
+    }
+    return body as T;
+  }
+
   const finalHeaders: HeadersInit = {
     Accept: 'application/json',
     ...(json !== undefined && !formData ? { 'Content-Type': 'application/json' } : {}),

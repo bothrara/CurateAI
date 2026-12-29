@@ -8,12 +8,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 
+import { DemoEntry } from '@/components/DemoEntry';
+import { IS_DEMO } from '@/lib/demo';
 import { formatAuthError, homeForRole, useAuth } from '@/components/AuthProvider';
 import { Loader2, LogIn } from 'lucide-react';
 
 const EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
 
-export default function LoginPage() {
+function LoginPageForm() {
   const { login } = useAuth();
   const router = useRouter();
 
@@ -120,4 +122,8 @@ export default function LoginPage() {
       </div>
     </div>
   );
+}
+
+export default function LoginPage() {
+  return IS_DEMO ? <DemoEntry /> : <LoginPageForm />;
 }
