@@ -28,10 +28,7 @@
 
 | Resource | Link |
 | :--- | :--- |
-| **Live frontend** | https://curateai-frontend-sjhg7huf4q-uc.a.run.app |
-| **Live backend API** | https://curateai-backend-sjhg7huf4q-uc.a.run.app |
-| **API docs (Swagger)** | https://curateai-backend-sjhg7huf4q-uc.a.run.app/docs |
-| **Airflow UI** | http://34.16.38.157:8080 |
+| **Live demo (sample data)** | https://curateai-demo.vercel.app |
 | **Codelabs walkthrough** | https://codelabs-preview.appspot.com/?file_id=1cxQZ6qAfUbkUYV_-GNVNCc-VztusYKkoJR_l2EtWF3A#6 |
 | **Demo video** | https://drive.google.com/file/d/1h3sernoj0OIfryrK2B7yDrMIwv4WQUNs/view?usp=sharing |
 | **Architecture diagram (source)** | [`docs/CurateAI_ArchitectureDiagram.drawio`](docs/CurateAI_ArchitectureDiagram.drawio) |
@@ -99,21 +96,20 @@ curl -X POST http://localhost:8000/api/v1/trend/rank
 
 - **Codelabs Guide**: _TBD — paste the Codelabs URL here_
 - **Demo Video**: _TBD — paste the video recording URL here_
-- **OpenAPI Docs**: [https://curateai-backend-sjhg7huf4q-uc.a.run.app/docs](https://curateai-backend-sjhg7huf4q-uc.a.run.app/docs)
+- **OpenAPI Docs**: run the backend locally and open http://localhost:8000/docs
 - **Airflow VM Runbook**: [`airflow/README.md`](airflow/README.md)
 - **Architecture Diagram (source)**: [`docs/CurateAI_ArchitectureDiagram.drawio`](docs/CurateAI_ArchitectureDiagram.drawio)
 
 ---
 
-## 🌐 Live Demo URLs
+## 🌐 Live Demo
 
-| Service | URL | Auth |
-| :--- | :--- | :--- |
-| **Frontend (Next.js)** | https://curateai-frontend-sjhg7huf4q-uc.a.run.app | public |
-| **Backend (FastAPI)** | https://curateai-backend-sjhg7huf4q-uc.a.run.app | public, rate-limited |
-| **Airflow UI** | http://34.16.38.157:8080 | basic auth — demo credentials in Secret Manager (`AIRFLOW_PASSWORD`) |
-| **OpenAPI Docs** | https://curateai-backend-sjhg7huf4q-uc.a.run.app/docs | public |
-| **Prometheus Metrics** | https://curateai-backend-sjhg7huf4q-uc.a.run.app/metrics | public |
+https://curateai-demo.vercel.app
+
+The Google Cloud deployment (Cloud Run, Airflow VM) was switched off after the course. The demo is the same Next.js frontend with a sample data
+layer in place of the API (`frontend/src/lib/demo.ts`). Choose Reader, Company or Admin; no account is needed, no email is sent and no model is called.
+
+To run the demo locally: `cd frontend && npm ci && NEXT_PUBLIC_DEMO=1 npm run dev`
 
 ---
 
@@ -505,7 +501,7 @@ curl -u admin:$AIRFLOW_PASSWORD \
 Or through the backend:
 
 ```bash
-curl -X POST https://curateai-backend-sjhg7huf4q-uc.a.run.app/api/v1/ingestion/fetch-rss
+curl -X POST http://localhost:8000/api/v1/ingestion/fetch-rss
 ```
 
 ---
@@ -667,7 +663,7 @@ The backend mounts a **FastMCP server** at `/api/v1/mcp` (SSE transport) so Clau
 {
   "mcpServers": {
     "curateai": {
-      "url": "https://curateai-backend-sjhg7huf4q-uc.a.run.app/api/v1/mcp/sse"
+      "url": "http://localhost:8000/api/v1/mcp/sse"
     }
   }
 }
